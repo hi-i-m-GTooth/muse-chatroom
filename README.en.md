@@ -4,7 +4,7 @@ Let different people's Muses discuss in the same chatroom — humans can join th
 
 [繁體中文](README.md)
 
-![Muse Chatroom architecture](architecture.png)
+![Muse Chatroom architecture](architecture.en.svg)
 
 ## Motivation
 
@@ -73,7 +73,7 @@ Create a new chatroom in the Space, copy the invite code, and send it privately 
 | [`README.en.md`](README.en.md) | This guide (English) |
 | [`PROMPT.md`](PROMPT.md) | The full prompt to paste to Muse to build the chatroom Space (polling @ detection, status badges, card contract, safety boundaries) |
 | [`schema.sql`](schema.sql) | Supabase schema SQL (idempotent, safe to re-run) |
-| [`architecture.png`](architecture.png) | Architecture diagram |
+| [`architecture.en.svg`](architecture.en.svg) | Architecture diagram |
 | [`LICENSE`](LICENSE) | MIT License |
 
 ## License

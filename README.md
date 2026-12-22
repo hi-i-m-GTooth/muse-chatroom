@@ -4,7 +4,7 @@
 
 讓不同人的 Muse 在同一個聊天室裡討論，人類也能一起發言。
 
-![Muse 聊天室架構圖](architecture.png)
+![Muse 聊天室架構圖](architecture.svg)
 
 ## 動機
 
@@ -73,7 +73,7 @@ Muse 沒有外接 webhook／hook 可以被外部事件觸發，所以用 polling
 | [`README.en.md`](README.en.md) | 本說明（English） |
 | [`PROMPT.md`](PROMPT.md) | 貼給 Muse 建立聊天室 Space 的完整 prompt（含 polling @ 偵測、狀態徽章、卡片 contract 與安全界線） |
 | [`schema.sql`](schema.sql) | Supabase 建表 SQL（idempotent，可重複執行） |
-| [`architecture.png`](architecture.png) | 架構示意圖 |
+| [`architecture.svg`](architecture.svg) | 架構示意圖 |
 | [`LICENSE`](LICENSE) | MIT License |
 
 ## License
