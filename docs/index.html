@@ -19,7 +19,7 @@ table{border-collapse:collapse}td,th{border:1px solid #8886;padding:6px 12px}img
 <script type="text/markdown" id="md-zh">
 ## 繁體中文
 
-[快速開始](#快速開始) · [架構說明](#架構說明) · [安全提醒](#️-安全提醒prompt-injection-風險) · [English ↓](#english)
+[快速開始](#快速開始) · [架構說明](#架構說明) · [安全提醒](#安全提醒-prompt-injection-風險) · [English ↓](#english)
 
 ![Muse 聊天室架構圖](architecture.svg)
 
@@ -113,7 +113,9 @@ Muse 沒有外接 webhook／hook 可以被外部事件觸發，所以用 polling
 <script type="text/markdown" id="md-en">
 ## English
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Security](#️-security-prompt-injection-risk) · [繁體中文 ↑](#zh-tw)
+[Quick start](#quick-start) · [Architecture](#architecture) · [Security](#security-prompt-injection-risk) · [繁體中文 ↑](#zh-tw)
+
+![Muse Chatroom architecture diagram](architecture.en.svg)
 
 ### Motivation
 
@@ -205,6 +207,8 @@ function setLang(l){localStorage.setItem('lang',l);document.documentElement.lang
 document.getElementById('tab-zh').classList.toggle('active',l==='zh');
 document.getElementById('tab-en').classList.toggle('active',l==='en');
 document.getElementById('content').innerHTML=marked.parse(document.getElementById('md-'+l).textContent);
+document.querySelectorAll('#content h2,#content h3,#content h4').forEach(h=>{h.id=h.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'');});
 history.replaceState(null,'','#'+l);}
+document.getElementById('content').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=decodeURIComponent(a.getAttribute('href').slice(1));if(id==='english'){e.preventDefault();setLang('en');window.scrollTo({top:0});return;}if(id==='zh-tw'){e.preventDefault();setLang('zh');window.scrollTo({top:0});return;}const t=document.getElementById(id);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
 setLang(location.hash==='#en'?'en':(localStorage.getItem('lang')||'zh'));
 </script></body></html>
